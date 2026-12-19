@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>NUR ILM</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#174B3A;color:#173D31;font-family:Arial}
+header{text-align:center;padding:28px 15px;color:#F3F0E5}
+header h1{color:#D4AF5A;letter-spacing:4px}
+main{background:#F3F0E5;border-radius:28px 28px 0 0;padding:22px 16px;min-height:85vh}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{background:#DCE8DC;padding:20px 10px;border-radius:17px;text-align:center;border:0;color:#174B3A;font-size:15px}
+.item span{font-size:30px}
+.quote{background:#34765A;color:white;padding:20px;border-radius:18px;margin-top:20px;line-height:1.6}
+.quote h3{color:#E4D5AC}
+nav{display:flex;justify-content:space-around;padding:22px 0}
+button{cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+<h1>☾ NUR ILM</h1>
+<div style="font-size:28px">نُورُ الْعِلْمِ</div>
+<p>Ilm bilan qalbingizni yorit­ing</p>
+</header>
+<main>
+<h2>Assalomu alaykum! 🌙</h2>
+<p>Bugun qanday ilm olamiz?</p>
+<div class="grid">
+<button class="item" onclick="show('Qur’on darslari')"><span>📖</span><h3>Qur’on darslari</h3></button>
+<button class="item" onclick="show('Arab alifbosi')"><span>🔤</span><h3>Arab alifbosi</h3></button>
+<button class="item" onclick="show('Audio darslar')"><span>🎧</span><h3>Audio darslar</h3></button>
+<button class="item" onclick="show('Kundalik duolar')"><span>🤲</span><h3>Kundalik duolar</h3></button>
+</div>
+<div class="quote">
+<h3>🌙 Kun hikmati</h3>
+<p>Albatta, qiyinchilik bilan birga yengillik bordir.</p>
+<small>Qur’oni Karim — Sharh surasi, 6-oyat</small>
+</div>
+<nav>
+<button onclick="show('Bosh sahifa')">🏠<br>Bosh sahifa</button>
+<button onclick="show('Darslar')">📚<br>Darslar</button>
+<button onclick="show('Profil')">👤<br>Profil</button>
+</nav>
+</main>
+<script>
+const tg=window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+function show(name){tg.showAlert(name+' bo‘limi tez orada ochiladi.');}
+</script>
+</body>
+</html>
