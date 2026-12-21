@@ -2,55 +2,150 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<title>NUR ILM</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123c32">
+<title>NUR ILM — Bilim va tarbiya</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#174B3A;color:#173D31;font-family:Arial}
-header{text-align:center;padding:28px 15px;color:#F3F0E5}
-header h1{color:#D4AF5A;letter-spacing:4px}
-main{background:#F3F0E5;border-radius:28px 28px 0 0;padding:22px 16px;min-height:85vh}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.item{background:#DCE8DC;padding:20px 10px;border-radius:17px;text-align:center;border:0;color:#174B3A;font-size:15px}
-.item span{font-size:30px}
-.quote{background:#34765A;color:white;padding:20px;border-radius:18px;margin-top:20px;line-height:1.6}
-.quote h3{color:#E4D5AC}
-nav{display:flex;justify-content:space-around;padding:22px 0}
-button{cursor:pointer}
+:root{--green:#123c32;--green2:#1e5b49;--gold:#d7b56d;--cream:#f7f4ec;--ink:#1d2c27;--muted:#68766f;--white:#fff;--line:#e7e2d7;--shadow:0 12px 32px #173b2b12}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(130deg,#0d3028,#1d5946);color:white;padding:26px 18px 22px;border-bottom:3px solid var(--gold)}
+.wrap{max-width:1050px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border:1px solid #d7b56d;border-radius:15px;display:grid;place-items:center;color:#f1d99e;font-size:25px}.brand h1{font-size:23px;letter-spacing:2px;margin:0}.brand p{margin:2px 0 0;color:#d4e2d9;font-size:12px}.tag{font-size:12px;border:1px solid #ffffff55;border-radius:30px;padding:7px 11px;color:#f5e7c6}
+.hero{padding:25px 0 6px}.hero h2{font-size:clamp(24px,4vw,36px);margin:0 0 8px}.hero p{margin:0;color:#d6e5dd;max-width:650px;line-height:1.6}
+main{padding:20px 16px 70px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 18px}.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:13px;box-shadow:var(--shadow)}.stat b{display:block;font-size:20px;color:var(--green)}.stat span{font-size:12px;color:var(--muted)}
+.nav{display:flex;gap:8px;overflow:auto;padding:3px 0 13px;scrollbar-width:thin}.nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--green);border-radius:30px;padding:10px 15px;font-weight:650;cursor:pointer}.nav button.active{background:var(--green);color:#fff;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}.card h3{margin:0 0 7px;color:var(--green)}.card p{color:var(--muted);line-height:1.55;margin:6px 0 12px}.icon{font-size:25px;margin-bottom:8px}.btn{border:0;background:var(--green);color:white;border-radius:11px;padding:10px 14px;font-weight:650;cursor:pointer}.btn.secondary{background:#edf3ef;color:var(--green)}.btn.gold{background:#f2e7ce;color:#59451d}.section-title{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:10px 0 15px}.section-title h2{margin:0;color:var(--green)}.section-title small{color:var(--muted)}
+.hidden{display:none!important}.lesson{border-bottom:1px solid var(--line);padding:14px 0}.lesson:last-child{border:0}.arabic{font-family:"Times New Roman",serif;font-size:30px;line-height:1.8;text-align:right;color:#174b3a}.translit{color:#8a6b2e;font-weight:650}.note{background:#f6f1e4;border-left:4px solid var(--gold);padding:12px 14px;border-radius:9px;color:#554a34;line-height:1.55;margin:12px 0}
+.letters{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:8px}.letter{background:#f7f4ec;border:1px solid var(--line);border-radius:12px;text-align:center;padding:12px 5px}.letter b{font:32px "Times New Roman";color:var(--green);display:block}.letter small{color:var(--muted)}
+.quiz-q{font-size:18px;font-weight:700;margin:12px 0}.answers{display:grid;gap:9px}.answers button{text-align:left;background:#f8f7f2;color:var(--ink);border:1px solid var(--line);border-radius:11px;padding:12px;cursor:pointer}.answers button.correct{border-color:#21845e;background:#e7f4ed}.answers button.wrong{border-color:#c45b4e;background:#fbece9}
+.progress{height:8px;background:#e8e5dc;border-radius:20px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:var(--gold);width:0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 15px}
+input[type=search]{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;font-size:15px;margin:5px 0 14px}
+a{color:#1b644e;font-weight:650}button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:10px}.top{align-items:flex-start}.tag{font-size:10px}.brand h1{font-size:20px}}
 </style>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+  // Telegram Mini App integration; gracefully ignored in an ordinary browser.
+  if (window.Telegram && window.Telegram.WebApp) {
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+    try { tg.setHeaderColor('#123c32'); tg.setBackgroundColor('#f7f4ec'); } catch (_) {}
+  }
+</script>
+
 </head>
 <body>
-<header>
-<h1>☾ NUR ILM</h1>
-<div style="font-size:28px">نُورُ الْعِلْمِ</div>
-<p>Ilm bilan qalbingizni yorit­ing</p>
-</header>
-<main>
-<h2>Assalomu alaykum! 🌙</h2>
-<p>Bugun qanday ilm olamiz?</p>
-<div class="grid">
-<button class="item" onclick="show('Qur’on darslari')"><span>📖</span><h3>Qur’on darslari</h3></button>
-<button class="item" onclick="show('Arab alifbosi')"><span>🔤</span><h3>Arab alifbosi</h3></button>
-<button class="item" onclick="show('Audio darslar')"><span>🎧</span><h3>Audio darslar</h3></button>
-<button class="item" onclick="show('Kundalik duolar')"><span>🤲</span><h3>Kundalik duolar</h3></button>
-</div>
-<div class="quote">
-<h3>🌙 Kun hikmati</h3>
-<p>Albatta, qiyinchilik bilan birga yengillik bordir.</p>
-<small>Qur’oni Karim — Sharh surasi, 6-oyat</small>
-</div>
-<nav>
-<button onclick="show('Bosh sahifa')">🏠<br>Bosh sahifa</button>
-<button onclick="show('Darslar')">📚<br>Darslar</button>
-<button onclick="show('Profil')">👤<br>Profil</button>
-</nav>
+<header><div class="wrap">
+ <div class="top"><div class="brand"><div class="logo">☪</div><div><h1>NUR ILM</h1><p>Bilim • odob • ma’rifat</p></div></div><span class="tag">O‘ZBEK TILIDA</span></div>
+ <div class="hero"><h2>Ilm — qalbga nur.</h2><p>Oila bilan o‘rganish, yangi bilim olish va foydali odatlarni shakllantirish uchun sodda ta’lim maskani.</p></div>
+</div></header>
+<main class="wrap">
+ <div class="stats"><div class="stat"><b id="doneCount">0</b><span>Yechilgan test savollari</span></div><div class="stat"><b>7</b><span>Ta’lim bo‘limi</span></div><div class="stat"><b>UZ</b><span>Asosiy til</span></div></div>
+ <nav class="nav" id="nav">
+  <button class="active" data-page="home">🏠 Bosh sahifa</button><button data-page="alphabet">🔤 Arab alifbosi</button><button data-page="lessons">📚 Darslar</button><button data-page="quran">📖 Qur’on</button><button data-page="duas">🤲 Duolar</button><button data-page="stories">🌙 Hikoyalar</button><button data-page="quiz">🧠 Bilim testi</button><button data-page="videos">▶️ Videolar</button>
+ </nav>
+ <section id="home" class="page">
+  <div class="section-title"><h2>Assalomu alaykum!</h2><small>O‘rganishni bugun boshlang</small></div>
+  <div class="grid">
+   <article class="card"><div class="icon">🔤</div><h3>Arab alifbosi</h3><p>Arab harflari, nomlari va talaffuzini bosqichma-bosqich o‘rganing.</p><button class="btn" data-go="alphabet">Boshlash</button></article>
+   <article class="card"><div class="icon">📚</div><h3>Bilim darslari</h3><p>Islom odobi, poklik, namoz va kundalik hayot uchun foydali bilimlar.</p><button class="btn" data-go="lessons">Darslarni ko‘rish</button></article>
+   <article class="card"><div class="icon">📖</div><h3>Qur’on va qiroat</h3><p>Qur’on matni va qiroatini ishonchli manbadan o‘rganish uchun havolalar.</p><button class="btn" data-go="quran">Ochish</button></article>
+   <article class="card"><div class="icon">🤲</div><h3>Kundalik duolar</h3><p>Har kuni o‘qish mumkin bo‘lgan mashhur duolar va zikrlar.</p><button class="btn" data-go="duas">Duolar</button></article>
+   <article class="card"><div class="icon">🌙</div><h3>Hikoyalar</h3><p>Yaxshi xulq, rostgo‘ylik, sabr va mehr haqida ibratli hikoyalar.</p><button class="btn" data-go="stories">O‘qish</button></article>
+   <article class="card"><div class="icon">🧠</div><h3>Bilim sinovi</h3><p>O‘rganganlaringizni qisqa savollar orqali mustahkamlang.</p><button class="btn" data-go="quiz">Testni boshlash</button></article>
+  </div>
+  <div class="note">Eslatma: diniy amallar va ibodatga oid masalalarda ishonchli ustoz hamda mahalliy diniy idora manbalariga murojaat qiling. Matn va talaffuzni tekshirib o‘rganish muhim.</div>
+ </section>
+ <section id="alphabet" class="page hidden">
+  <div class="section-title"><h2>Arab alifbosi</h2><small>28 ta asosiy harf</small></div>
+  <p>Harflarni o‘ngdan chapga o‘qing. Harf ustiga bosing — nomi va talaffuzini eshitasiz (brauzer ovoz xizmati mavjud bo‘lsa).</p>
+  <div class="letters" id="letters"></div>
+  <div class="note">Arab tilidagi ayrim tovushlar o‘zbek tilida aynan mavjud emas. To‘g‘ri maxraj va talaffuz uchun ustozdan tinglab o‘rganing.</div>
+ </section>
+ <section id="lessons" class="page hidden">
+  <div class="section-title"><h2>Qisqa darslar</h2><small>Asosiy tushunchalar</small></div>
+  <div id="lessonList"></div>
+ </section>
+ <section id="quran" class="page hidden">
+  <div class="section-title"><h2>Qur’on va qiroat</h2><small>Ishonchli manbalar</small></div>
+  <article class="card"><h3>Qur’onni o‘qish va tinglash</h3><p>Arabcha matn, tarjima va qiroatni tekshirilgan manbalardan foydalanib o‘rganing.</p><p><a href="https://quran.com/" target="_blank" rel="noopener">Quran.com — Qur’on matni va qiroat ↗</a></p><p><a href="https://tanzil.net/" target="_blank" rel="noopener">Tanzil — Qur’on matni ↗</a></p><p><a href="https://quranenc.com/uz" target="_blank" rel="noopener">Qur’on ma’nolari tarjimasi ↗</a></p></article>
+  <div class="note">Bu bo‘limda Qur’on matni tashqi manbadan ochiladi. Noto‘g‘ri yoki tekshirilmagan oyat matni ilovaga kiritilmagan.</div>
+ </section>
+ <section id="duas" class="page hidden">
+  <div class="section-title"><h2>Kundalik duolar</h2><small>Arabcha matn va ma’nosi</small></div>
+  <div id="duaList"></div>
+ </section>
+ <section id="stories" class="page hidden">
+  <div class="section-title"><h2>Ibratli hikoyalar</h2><small>Odob va yaxshi xulq</small></div>
+  <input type="search" id="storySearch" placeholder="Hikoyadan izlash...">
+  <div id="storyList"></div>
+ </section>
+ <section id="quiz" class="page hidden">
+  <div class="section-title"><h2>Bilim testi</h2><small>Har safar 5 ta savol</small></div>
+  <div class="card"><div id="quizProgress">1 / 5-savol</div><div class="progress"><span id="progressBar"></span></div><div class="quiz-q" id="question"></div><div class="answers" id="answers"></div><p id="feedback" aria-live="polite"></p><button class="btn hidden" id="nextBtn">Keyingi savol</button><button class="btn secondary hidden" id="restartBtn">Qayta boshlash</button></div>
+ </section>
+ <section id="videos" class="page hidden">
+  <div class="section-title"><h2>Video darslar</h2><small>Tashqi manbalardan</small></div>
+  <div class="grid">
+   <article class="card"><h3>Arab alifbosi</h3><p>Arab harflarini o‘rganish uchun video darslar.</p><a href="https://www.youtube.com/results?search_query=arab+alifbosi+uzbek+tilida" target="_blank" rel="noopener">Video darslarni ko‘rish ↗</a></article>
+   <article class="card"><h3>Qur’on tajvidi</h3><p>Tajvid qoidalari va qiroat darslari.</p><a href="https://www.youtube.com/results?search_query=Quron+tajvid+darslari+uzbekcha" target="_blank" rel="noopener">Video darslarni ko‘rish ↗</a></article>
+   <article class="card"><h3>Namoz o‘rganish</h3><p>Namoz tartibi bo‘yicha o‘quv materiallari.</p><a href="https://www.youtube.com/results?search_query=namoz+organish+uzbekcha" target="_blank" rel="noopener">Video darslarni ko‘rish ↗</a></article>
+  </div>
+  <div class="note">Videolar mualliflik huquqini hurmat qilgan holda asl manbasida ochiladi; ruxsatsiz nusxa ko‘chirib joylashtirilmaydi.</div>
+ </section>
 </main>
+<footer>NUR ILM • Ilm olish — umr bo‘yi davom etadigan yo‘l.</footer>
 <script>
-const tg=window.Telegram.WebApp;
-tg.ready();
-tg.expand();
-function show(name){tg.showAlert(name+' bo‘limi tez orada ochiladi.');}
+const letters=[["ا","Alif","a"],["ب","Ba","b"],["ت","Ta","t"],["ث","Sa","s"],["ج","Jim","j"],["ح","Ha","h"],["خ","Xo","x"],["د","Dal","d"],["ذ","Zal","z"],["ر","Ro","r"],["ز","Zay","z"],["س","Sin","s"],["ش","Shin","sh"],["ص","Sod","s"],["ض","Dod","d"],["ط","To","t"],["ظ","Zo","z"],["ع","Ayn","'"],["غ","G‘ayn","g‘"],["ف","Fa","f"],["ق","Qof","q"],["ك","Kaf","k"],["ل","Lam","l"],["م","Mim","m"],["ن","Nun","n"],["ه","Ha","h"],["و","Vov","v"],["ي","Ya","y"]];
+const lessons=[
+["1-dars. Niyat va ilm","Ilm olishda niyatni to‘g‘ri qilish, foydali bilim izlash va o‘rganganiga amal qilish muhim. Har kuni oz bo‘lsa ham muntazam o‘rganing."],
+["2-dars. Poklik","Tozalik kundalik hayotning muhim qismidir. Tana, kiyim va atrof-muhitni ozoda tuting. Tahorat va ibodat tartibini ishonchli ustozdan o‘rganing."],
+["3-dars. Ota-onaga hurmat","Ota-onaga muloyim gapirish, yordam berish, duosini olish va ranjitmaslik yaxshi xulq belgilaridandir."],
+["4-dars. Rostgo‘ylik","Rost gapirish ishonchni mustahkamlaydi. Xato qilgan bo‘lsangiz, tan olib, uni tuzatishga harakat qiling."],
+["5-dars. Salomlashish","Salom tinchlik va yaxshilik tilashdir. Uchrashganda ochiq chehra bilan salom bering va javob qaytaring."],
+["6-dars. Sabr va shukr","Qiyinchilikda sabrli, ne’matlarda shukrli bo‘lishga intiling. Yaxshilikni qadrlang va boshqalarga ham yaxshilik qiling."],
+["7-dars. Vaqtni qadrlash","Vaqtni rejalashtiring: o‘qish, ibodat, oila, dam olish va foydali mehnat uchun muvozanat yarating."]
+];
+const duas=[
+["Ovqatdan oldin","بِسْمِ اللَّهِ","Bismillah","Allohning nomi bilan."],
+["Ovqatdan keyin","الْحَمْدُ لِلَّهِ","Alhamdulillah","Hamd Allohgadir."],
+["Ilm so‘rash","رَبِّ زِدْنِي عِلْمًا","Robbi zidniy ilma","Ey Rabbim, ilmimni ziyoda qil."],
+["Istig‘for","أَسْتَغْفِرُ اللَّهَ","Astag‘firulloh","Allohdan mag‘firat so‘rayman."],
+["Salom","السَّلَامُ عَلَيْكُمْ","Assalomu alaykum","Sizga tinchlik bo‘lsin."]
+];
+const stories=[
+["Rostgo‘y bola","Bir bola bozorda yo‘qotilgan hamyonni topib oldi. Ichida pul bor edi. U hamyon egasini izlab topdi va qaytarib berdi. Egasi xursand bo‘lib rahmat aytdi. Bola esa: “To‘g‘ri ish qilishning o‘zi men uchun mukofot”, dedi.","Xulosa: halollik va rostgo‘ylik insonni ulug‘laydi."],
+["Kichik yaxshilik","Bir qiz har kuni maktab yo‘lida qo‘shnisining og‘ir sumkasini ko‘tarishga yordam berardi. Bir kuni o‘zi qiynalganida, qo‘shnisi unga yordam berdi.","Xulosa: kichik yaxshilik ham katta mehrga sabab bo‘ladi."],
+["Sabrli bog‘bon","Bog‘bon urug‘ ekdi. Ertasi kuni nihol chiqmagani uchun uni tashlab yubormadi. Har kuni sug‘ordi, parvarish qildi. Vaqt o‘tib, bog‘i yashnadi.","Xulosa: sabr, mehnat va davomiylik natija beradi."],
+["Ilmning qadri","Ustoz shogirdidan: “Eng katta xazina nima?” deb so‘radi. Shogird: “Ilm, chunki uni bo‘lishgan sari kamaymaydi”, deb javob berdi.","Xulosa: bilimni o‘rganing va boshqalar bilan ulashing."],
+["Ota-onaga ehtirom","Bir yigit onasining uy ishlariga yordam berar, otasining holidan xabar olar edi. U buni majburiyat deb emas, mehr bilan qilardi.","Xulosa: ota-onaga hurmat kundalik amallarda namoyon bo‘ladi."]
+];
+const qs=[
+["Arab yozuvi qaysi tomondan o‘qiladi?",["Chapdan o‘ngga","O‘ngdan chapga","Yuqoridan pastga"],1],
+["“Bismillah” iborasining ma’nosi qaysi?",["Allohning nomi bilan","Hamd Allohgadir","Kechirim so‘rayman"],0],
+["Rostgo‘ylik nimani mustahkamlaydi?",["Shoshqaloqlikni","Ishonchni","Dangasalikni"],1],
+["Ilm so‘rash duosida qaysi ibora bor?",["Robbi zidniy ilma","Assalomu alaykum","Alhamdulillah"],0],
+["Yaxshi odat qaysi?",["Boshqani masxara qilish","Va’dani buzish","Ota-onaga yordam berish"],2],
+["Arab alifbosida nechta asosiy harf bor?",["28 ta","20 ta","32 ta"],0],
+["Ovqatdan oldin aytiladigan zikr qaysi?",["Astag‘firulloh","Bismillah","Alhamdulillah"],1],
+["Sabr nimani anglatadi?",["Har ishni tashlash","Bardosh va matonat","Boshqani ayblash"],1]
+];
+let qset=[],qi=0,score=0,answered=false,done=Number(localStorage.getItem("nurilm_done")||0);
+document.getElementById("doneCount").textContent=done;
+function speak(t,lang="ar-SA"){if(!("speechSynthesis"in window)){alert("Bu qurilmada ovozli o‘qish qo‘llab-quvvatlanmaydi.");return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=lang;speechSynthesis.speak(u)}
+document.getElementById("letters").innerHTML=letters.map(([ch,n])=>`<button class="letter" onclick="speak('${ch}')"><b>${ch}</b><small>${n}</small></button>`).join("");
+document.getElementById("lessonList").innerHTML=lessons.map(([t,d],i)=>`<article class="lesson"><h3>${t}</h3><p>${d}</p><button class="btn secondary" onclick="speak('${t}. ${d.replace(/'/g,"")}','uz-UZ')">🔊 Tinglash</button></article>`).join("");
+document.getElementById("duaList").innerHTML=duas.map(([t,a,tr,m])=>`<article class="lesson"><h3>${t}</h3><div class="arabic" dir="rtl">${a}</div><div class="translit">${tr}</div><p>${m}</p><button class="btn secondary" onclick="speak('${a}')">🔊 Tinglash</button></article>`).join("");
+function renderStories(filter=""){document.getElementById("storyList").innerHTML=stories.filter(s=>s.join(" ").toLowerCase().includes(filter.toLowerCase())).map(([t,d,x])=>`<article class="card" style="margin-bottom:12px"><h3>${t}</h3><p>${d}</p><div class="note">${x}</div><button class="btn secondary" onclick="speak('${(t+". "+d+" "+x).replace(/'/g,"")}','uz-UZ')">🔊 Tinglash</button></article>`).join("")}
+renderStories();document.getElementById("storySearch").addEventListener("input",e=>renderStories(e.target.value));
+function go(page){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("hidden",p.id!==page));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));window.scrollTo({top:0,behavior:"smooth"})}
+document.getElementById("nav").addEventListener("click",e=>{let b=e.target.closest("button[data-page]");if(b)go(b.dataset.page)});
+document.addEventListener("click",e=>{let b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
+function startQuiz(){qset=[...qs].sort(()=>Math.random()-.5).slice(0,5);qi=0;score=0;showQ()}
+function showQ(){answered=false;document.getElementById("feedback").textContent="";document.getElementById("nextBtn").classList.add("hidden");document.getElementById("restartBtn").classList.add("hidden");if(qi>=qset.length){document.getElementById("quizProgress").textContent="Test yakunlandi";document.getElementById("progressBar").style.width="100%";document.getElementById("question").textContent=`Natija: ${score} / ${qset.length}`;document.getElementById("answers").innerHTML=`<p>${score>=4?"Ajoyib! Juda yaxshi natija.": "Yaxshi urinish! Darslarni qayta ko‘rib, yana sinab ko‘ring."}</p>`;document.getElementById("restartBtn").classList.remove("hidden");return}let q=qset[qi];document.getElementById("quizProgress").textContent=`${qi+1} / ${qset.length}-savol`;document.getElementById("progressBar").style.width=(qi/qset.length*100)+"%";document.getElementById("question").textContent=q[0];document.getElementById("answers").innerHTML=q[1].map((a,i)=>`<button data-answer="${i}">${String.fromCharCode(65+i)}. ${a}</button>`).join("")}
+document.getElementById("answers").addEventListener("click",e=>{let b=e.target.closest("button[data-answer]");if(!b||answered)return;answered=true;let q=qset[qi],ok=Number(b.dataset.answer)===q[2];if(ok){score++;done++;localStorage.setItem("nurilm_done",done);document.getElementById("doneCount").textContent=done}document.querySelectorAll("#answers button").forEach((x,i)=>{x.disabled=true;if(i===q[2])x.classList.add("correct");else if(i===Number(b.dataset.answer))x.classList.add("wrong")});document.getElementById("feedback").textContent=ok?"To‘g‘ri! Barakalla.":"Bu safar xato. To‘g‘ri javob yashil rangda ko‘rsatilgan.";document.getElementById("nextBtn").classList.remove("hidden")});
+document.getElementById("nextBtn").onclick=()=>{qi++;showQ()};document.getElementById("restartBtn").onclick=startQuiz;startQuiz();
 </script>
-</body>
-</html>
+</body></html>
